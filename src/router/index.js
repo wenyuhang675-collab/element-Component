@@ -2,7 +2,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 
 
 const routes = [
-  { path: '/demo1', component: import('./components/demo1.vue') },
+  { path: '/demo1', component: () => import('../components/demo1.vue') },
 ]
 
 const router = createRouter({
