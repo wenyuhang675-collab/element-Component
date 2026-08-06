@@ -1,10 +1,55 @@
 <script setup>
-import { useRoute } from 'vue-router'
+import { computed, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { HomeFilled, Edit, Grid, ChatDotRound, Guide, EditPen, Menu } from '@element-plus/icons-vue'
 
 const route = useRoute()
+const router = useRouter()
+
 // 已封装组件总数（用于顶栏展示）
 const componentCount = 28
+
+/** 标签页导航：记录每次菜单跳转，自动添加为标签 */
+const openedTabs = ref([])
+
+watch(
+  () => route.path,
+  (path) => {
+    if (path === '/') return // 首页不加入标签
+    const title = route.meta?.title || path
+    const exists = openedTabs.value.find((t) => t.path === path)
+    if (!exists) {
+      openedTabs.value.push({ path, title })
+    }
+  },
+  { immediate: true },
+)
+
+/** 当前激活标签路径（el-tabs 的 v-model） */
+const activeTab = computed(() => route.path)
+
+/** 标签点击 → 路由跳转 */
+function onTabClick(pane) {
+  const path = pane.paneName
+  if (path && path !== route.path) {
+    router.push(path)
+  }
+}
+
+/** 关闭标签：关闭当前激活项时自动回到上一个标签或首页 */
+function onTabRemove(path) {
+  const idx = openedTabs.value.findIndex((t) => t.path === path)
+  if (idx === -1) return
+  openedTabs.value.splice(idx, 1)
+  if (route.path === path) {
+    const target = openedTabs.value[Math.max(0, idx - 1)]
+    if (target) {
+      router.push(target.path)
+    } else {
+      router.push('/')
+    }
+  }
+}
 </script>
 
 <template>
@@ -25,6 +70,7 @@ const componentCount = 28
               <span>数据录入</span>
             </template>
             <el-menu-item index="/demo/input">ProInput 输入框</el-menu-item>
+            <el-menu-item index="/demo/button">ProButton 按钮</el-menu-item>
             <el-menu-item index="/demo/select">ProSelect 选择器</el-menu-item>
             <el-menu-item index="/demo/datepicker">ProDatePicker 日期</el-menu-item>
             <el-menu-item index="/demo/radio">ProRadioGroup 单选</el-menu-item>
@@ -99,6 +145,30 @@ const componentCount = 28
         <span class="app-layout__header-count">共 {{ componentCount }} 个封装组件</span>
       </el-header>
 
+      <!-- 标签页导航栏 -->
+      <div v-if="openedTabs.length" class="app-layout__tabs">
+        <el-tabs
+          :model-value="activeTab"
+          type="card"
+          closable
+          @tab-click="onTabClick"
+          @tab-remove="onTabRemove"
+        >
+          <el-tab-pane
+            v-for="tab in openedTabs"
+            :key="tab.path"
+            :label="tab.title"
+            :name="tab.path"
+            :closable="tab.path !== '/'"
+          />
+        </el-tabs>
+      </div>
+
+      <!-- 面包屑 -->
+      <div class="app-layout__breadcrumb">
+        <ProBreadcrumb />
+      </div>
+
       <!-- 内容区 -->
       <el-main class="app-layout__main">
         <router-view />
@@ -131,6 +201,7 @@ const componentCount = 28
   border-right: none;
 }
 
+/* ========== 顶栏 ========== */
 .app-layout__header {
   display: flex;
   align-items: center;
@@ -148,6 +219,29 @@ const componentCount = 28
   color: var(--el-text-color-secondary);
 }
 
+/* ========== 标签页导航栏 ========== */
+.app-layout__tabs {
+  background: var(--el-bg-color);
+  padding: 0 16px;
+}
+
+/* 隐藏 el-tabs 顶部默认的底部线，视觉上与面包屑统一 */
+.app-layout__tabs :deep(.el-tabs__header) {
+  margin-bottom: 0;
+}
+
+.app-layout__tabs :deep(.el-tabs__nav-wrap::after) {
+  height: 1px;
+  background-color: var(--el-border-color-light);
+}
+
+/* ========== 面包屑 ========== */
+.app-layout__breadcrumb {
+  background: var(--el-bg-color);
+  padding: 10px 20px 0;
+}
+
+/* ========== 内容区 ========== */
 .app-layout__main {
   background: var(--el-fill-color-lighter);
 }
