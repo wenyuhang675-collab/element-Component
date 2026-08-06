@@ -4,7 +4,7 @@ import { HomeFilled, Edit, Grid, ChatDotRound, Guide, EditPen, Menu } from '@ele
 
 const route = useRoute()
 // 已封装组件总数（用于顶栏展示）
-const componentCount = 21
+const componentCount = 28
 </script>
 
 <template>
@@ -41,6 +41,10 @@ const componentCount = 21
             <el-menu-item index="/demo/tag">ProTag 状态标签</el-menu-item>
             <el-menu-item index="/demo/tree">ProTree 树</el-menu-item>
             <el-menu-item index="/demo/descriptions">ProDescriptions 详情</el-menu-item>
+            <el-menu-item index="/demo/timeline">ProTimeline 时间线</el-menu-item>
+            <el-menu-item index="/demo/badge">ProBadge 徽章</el-menu-item>
+            <el-menu-item index="/demo/progress">ProProgress 进度</el-menu-item>
+            <el-menu-item index="/demo/collapse">ProCollapse 折叠</el-menu-item>
           </el-sub-menu>
 
           <el-sub-menu index="feedback-group">
@@ -51,6 +55,8 @@ const componentCount = 21
             <el-menu-item index="/demo/dialog">ProDialog 对话框</el-menu-item>
             <el-menu-item index="/demo/drawer">ProDrawer 抽屉</el-menu-item>
             <el-menu-item index="/demo/popconfirm">ProPopconfirm 确认</el-menu-item>
+            <el-menu-item index="/demo/result">ProResult 结果页</el-menu-item>
+            <el-menu-item index="/demo/skeleton">ProSkeleton 骨架屏</el-menu-item>
           </el-sub-menu>
 
           <el-sub-menu index="nav-group">
@@ -60,6 +66,7 @@ const componentCount = 21
             </template>
             <el-menu-item index="/demo/breadcrumb">ProBreadcrumb 面包屑</el-menu-item>
             <el-menu-item index="/demo/steps">ProSteps 步骤条</el-menu-item>
+            <el-menu-item index="/demo/tabs">ProTabs 标签页</el-menu-item>
           </el-sub-menu>
 
           <el-sub-menu index="business-group">

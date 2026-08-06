@@ -48,6 +48,13 @@ const components = {
   ProTree,
   ProCascader,
   ProDescriptions,
+  ProTabs,
+  ProResult,
+  ProTimeline,
+  ProSkeleton,
+  ProBadge,
+  ProCollapse,
+  ProProgress,
 }
 
 /** 全局注册：app.use(ProComponents) */
@@ -79,6 +86,13 @@ export {
   ProTree,
   ProCascader,
   ProDescriptions,
+  ProTabs,
+  ProResult,
+  ProTimeline,
+  ProSkeleton,
+  ProBadge,
+  ProCollapse,
+  ProProgress,
 }
 
 export default { install }

@@ -63,6 +63,13 @@ import {
   FolderOpened,
   List,
   Memo,
+  Files,
+  SuccessFilled,
+  Clock,
+  Loading,
+  Bell,
+  Fold,
+  TrendCharts,
 } from '@element-plus/icons-vue'
 
 const router = useRouter()
@@ -187,6 +194,48 @@ const features = [
     icon: Memo,
     title: 'ProDescriptions',
     desc: '详情页封装：items 声明式描述列表，支持自定义插槽与空值占位',
+  },
+  {
+    path: '/demo/tabs',
+    icon: Files,
+    title: 'ProTabs',
+    desc: '标签页封装：tabs 声明式配置，详情页多 Tab 导航、可关闭标签开箱即用',
+  },
+  {
+    path: '/demo/result',
+    icon: SuccessFilled,
+    title: 'ProResult',
+    desc: '结果页封装：成功/失败/警告/信息四态切换，内置返回按钮与 extra 插槽',
+  },
+  {
+    path: '/demo/timeline',
+    icon: Clock,
+    title: 'ProTimeline',
+    desc: '时间线封装：审批记录/操作日志声明式配置，type 语义化节点颜色',
+  },
+  {
+    path: '/demo/skeleton',
+    icon: Loading,
+    title: 'ProSkeleton',
+    desc: '骨架屏封装：loading 控制占位，内置列表/详情两种业务布局预设',
+  },
+  {
+    path: '/demo/badge',
+    icon: Bell,
+    title: 'ProBadge',
+    desc: '徽章封装：未读数 99+ 上限、小圆点模式，消息提醒角标开箱即用',
+  },
+  {
+    path: '/demo/collapse',
+    icon: Fold,
+    title: 'ProCollapse',
+    desc: '折叠面板封装：items 声明式配置，FAQ/分组设置、手风琴模式开箱即用',
+  },
+  {
+    path: '/demo/progress',
+    icon: TrendCharts,
+    title: 'ProProgress',
+    desc: '进度条封装：线形/环形/仪表盘，语义化状态色与自定义文字插槽',
   },
 ]
 </script>
