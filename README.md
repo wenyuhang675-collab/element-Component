@@ -29,6 +29,45 @@ npm run build
 npm run preview
 ```
 
+## 安装与使用（npm 包）
+
+```bash
+npm install ep-pro-components
+```
+
+依赖说明：`vue`、`element-plus`、`@element-plus/icons-vue` 为本包的 peerDependencies，需自行安装。
+
+**方式一：全量注册（推荐）**
+
+```js
+import { createApp } from 'vue'
+import ElementPlus from 'element-plus'
+import 'element-plus/dist/index.css'      // 引入 Element Plus 样式
+import 'ep-pro-components/style.css'      // 引入 Pro 组件自身样式
+import EpProComponents from 'ep-pro-components'
+import App from './App.vue'
+
+createApp(App)
+  .use(ElementPlus)
+  .use(EpProComponents)                    // 注册全部 Pro 组件
+  .mount('#app')
+```
+
+**方式二：按需引入**
+
+```vue
+<script setup>
+import { ProButton, ProPage } from 'ep-pro-components'
+import 'ep-pro-components/style.css'
+</script>
+
+<template>
+  <ProButton type="primary">你好，Pro</ProButton>
+</template>
+```
+
+**运行展示页**：包内包含完整展示页源码（`src/demo`），可 clone 仓库后 `npm run dev` 查看全部 36 个组件效果。
+
 ## 目录结构
 
 ```
@@ -50,8 +89,11 @@ element-Component/
 │   ├── App.vue              # 布局：侧边菜单 + 标签页导航 + 面包屑
 │   └── main.js
 ├── vite.config.js           # 别名 @、SCSS 注入、按需自动导入
+├── vite.lib.config.js       # 库模式构建（npm 包产物）
 └── package.json
 ```
+
+## 主题定制
 
 ## 组件清单（36 个）
 

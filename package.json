@@ -1,25 +1,62 @@
 {
-  "name": "element-component",
-  "private": true,
-  "version": "0.0.0",
+  "name": "ep-pro-components",
+  "version": "0.1.0",
+  "description": "Element Plus 二次封装组件库脚手架：36 个贴近业务场景的 Pro 组件，开箱即用，含展示页",
   "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "index.html",
+    "vite.config.js",
+    "vite.lib.config.js",
+    "README.md",
+    "img"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "build:lib": "vite build --config vite.lib.config.js",
+    "preview": "vite preview",
+    "prepublishOnly": "npm run build:lib"
   },
-  "dependencies": {
+  "keywords": [
+    "vue",
+    "vue3",
+    "element-plus",
+    "components",
+    "admin",
+    "pro-components",
+    "scaffold"
+  ],
+  "license": "MIT",
+  "sideEffects": [
+    "dist/style.css",
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "@element-plus/icons-vue": "^2.3.0",
+    "element-plus": "^2.14.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
     "@element-plus/icons-vue": "^2.3.2",
+    "@vitejs/plugin-vue": "^6.0.7",
     "element-plus": "^2.14.2",
     "sass": "^1.102.0",
     "sass-embedded": "^1.100.0",
-    "vue": "^3.5.39",
-    "vue-router": "^4.6.4"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.7",
     "unplugin-auto-import": "^21.0.0",
     "unplugin-vue-components": "^32.1.0",
-    "vite": "^8.1.1"
+    "vite": "^8.1.1",
+    "vue": "^3.5.39",
+    "vue-router": "^4.6.4"
   }
 }
