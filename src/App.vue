@@ -7,7 +7,7 @@ const route = useRoute()
 const router = useRouter()
 
 // 已封装组件总数（用于顶栏展示）
-const componentCount = 28
+const componentCount = 36
 
 /** 标签页导航：记录每次菜单跳转，自动添加为标签 */
 const openedTabs = ref([])
@@ -76,6 +76,8 @@ function onTabRemove(path) {
             <el-menu-item index="/demo/radio">ProRadioGroup 单选</el-menu-item>
             <el-menu-item index="/demo/switch">ProSwitch 开关</el-menu-item>
             <el-menu-item index="/demo/cascader">ProCascader 级联</el-menu-item>
+            <el-menu-item index="/demo/input-number">ProInputNumber 数字</el-menu-item>
+            <el-menu-item index="/demo/transfer">ProTransfer 穿梭框</el-menu-item>
           </el-sub-menu>
 
           <el-sub-menu index="display-group">
@@ -91,6 +93,10 @@ function onTabRemove(path) {
             <el-menu-item index="/demo/badge">ProBadge 徽章</el-menu-item>
             <el-menu-item index="/demo/progress">ProProgress 进度</el-menu-item>
             <el-menu-item index="/demo/collapse">ProCollapse 折叠</el-menu-item>
+            <el-menu-item index="/demo/statistic">ProStatistic 统计</el-menu-item>
+            <el-menu-item index="/demo/avatar">ProAvatar 头像</el-menu-item>
+            <el-menu-item index="/demo/empty">ProEmpty 空状态</el-menu-item>
+            <el-menu-item index="/demo/rate">ProRate 评分</el-menu-item>
           </el-sub-menu>
 
           <el-sub-menu index="feedback-group">
@@ -103,6 +109,7 @@ function onTabRemove(path) {
             <el-menu-item index="/demo/popconfirm">ProPopconfirm 确认</el-menu-item>
             <el-menu-item index="/demo/result">ProResult 结果页</el-menu-item>
             <el-menu-item index="/demo/skeleton">ProSkeleton 骨架屏</el-menu-item>
+            <el-menu-item index="/demo/alert">ProAlert 警告</el-menu-item>
           </el-sub-menu>
 
           <el-sub-menu index="nav-group">
@@ -124,6 +131,7 @@ function onTabRemove(path) {
             <el-menu-item index="/demo/search">ProSearch 查询</el-menu-item>
             <el-menu-item index="/demo/form">ProForm 表单</el-menu-item>
             <el-menu-item index="/demo/upload">ProUpload 上传</el-menu-item>
+            <el-menu-item index="/demo/card">ProCard 卡片</el-menu-item>
           </el-sub-menu>
 
           <el-sub-menu index="legacy">

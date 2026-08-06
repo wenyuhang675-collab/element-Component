@@ -70,6 +70,13 @@ import {
   Bell,
   Fold,
   TrendCharts,
+  DataAnalysis,
+  DeleteFilled,
+  UserFilled,
+  WarningFilled,
+  Plus,
+  StarFilled,
+  Sort,
 } from '@element-plus/icons-vue'
 
 const router = useRouter()
@@ -236,6 +243,54 @@ const features = [
     icon: TrendCharts,
     title: 'ProProgress',
     desc: '进度条封装：线形/环形/仪表盘，语义化状态色与自定义文字插槽',
+  },
+  {
+    path: '/demo/card',
+    icon: Grid,
+    title: 'ProCard',
+    desc: '卡片容器封装：统一标题样式（左侧主题色竖条）、extra 操作区与 footer 底部栏',
+  },
+  {
+    path: '/demo/statistic',
+    icon: DataAnalysis,
+    title: 'ProStatistic',
+    desc: '统计数值封装：title+value 指标卡，支持图标、千分位分隔与辅助说明文案',
+  },
+  {
+    path: '/demo/empty',
+    icon: DeleteFilled,
+    title: 'ProEmpty',
+    desc: '空状态封装：统一无数据占位，底部插槽放置操作按钮（去创建/刷新）',
+  },
+  {
+    path: '/demo/avatar',
+    icon: UserFilled,
+    title: 'ProAvatar',
+    desc: '头像封装：优先图片 src → name 首字符自动配色 → 图标兜底，三态自适应',
+  },
+  {
+    path: '/demo/alert',
+    icon: WarningFilled,
+    title: 'ProAlert',
+    desc: '警告提示封装：四态语义化类型 + 可关闭 + 居中，系统公告/操作提醒开箱即用',
+  },
+  {
+    path: '/demo/input-number',
+    icon: Plus,
+    title: 'ProInputNumber',
+    desc: '数字输入框封装：min/max/step/精度，适合库存数量、金额录入场景',
+  },
+  {
+    path: '/demo/rate',
+    icon: StarFilled,
+    title: 'ProRate',
+    desc: '评分封装：v-model 绑定 + 半星 + 辅助文字，评价/详情展示通用',
+  },
+  {
+    path: '/demo/transfer',
+    icon: Sort,
+    title: 'ProTransfer',
+    desc: '穿梭框封装：v-model 绑定已选 key 数组，可搜索过滤，角色/权限分配开箱即用',
   },
 ]
 </script>
