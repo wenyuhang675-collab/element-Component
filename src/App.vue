@@ -4,7 +4,7 @@ import { HomeFilled, Edit, Grid, ChatDotRound, Guide, EditPen, Menu } from '@ele
 
 const route = useRoute()
 // 已封装组件总数（用于顶栏展示）
-const componentCount = 14
+const componentCount = 21
 </script>
 
 <template>
@@ -29,6 +29,7 @@ const componentCount = 14
             <el-menu-item index="/demo/datepicker">ProDatePicker 日期</el-menu-item>
             <el-menu-item index="/demo/radio">ProRadioGroup 单选</el-menu-item>
             <el-menu-item index="/demo/switch">ProSwitch 开关</el-menu-item>
+            <el-menu-item index="/demo/cascader">ProCascader 级联</el-menu-item>
           </el-sub-menu>
 
           <el-sub-menu index="display-group">
@@ -38,6 +39,8 @@ const componentCount = 14
             </template>
             <el-menu-item index="/demo/table">ProTable 表格</el-menu-item>
             <el-menu-item index="/demo/tag">ProTag 状态标签</el-menu-item>
+            <el-menu-item index="/demo/tree">ProTree 树</el-menu-item>
+            <el-menu-item index="/demo/descriptions">ProDescriptions 详情</el-menu-item>
           </el-sub-menu>
 
           <el-sub-menu index="feedback-group">
@@ -46,6 +49,7 @@ const componentCount = 14
               <span>反馈</span>
             </template>
             <el-menu-item index="/demo/dialog">ProDialog 对话框</el-menu-item>
+            <el-menu-item index="/demo/drawer">ProDrawer 抽屉</el-menu-item>
             <el-menu-item index="/demo/popconfirm">ProPopconfirm 确认</el-menu-item>
           </el-sub-menu>
 
@@ -55,6 +59,7 @@ const componentCount = 14
               <span>导航</span>
             </template>
             <el-menu-item index="/demo/breadcrumb">ProBreadcrumb 面包屑</el-menu-item>
+            <el-menu-item index="/demo/steps">ProSteps 步骤条</el-menu-item>
           </el-sub-menu>
 
           <el-sub-menu index="business-group">
@@ -62,6 +67,8 @@ const componentCount = 14
               <el-icon><EditPen /></el-icon>
               <span>业务组件</span>
             </template>
+            <el-menu-item index="/demo/page">ProPage 列表页</el-menu-item>
+            <el-menu-item index="/demo/search">ProSearch 查询</el-menu-item>
             <el-menu-item index="/demo/form">ProForm 表单</el-menu-item>
             <el-menu-item index="/demo/upload">ProUpload 上传</el-menu-item>
           </el-sub-menu>

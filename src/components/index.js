@@ -17,6 +17,13 @@ import ProForm from './ProForm/index.vue'
 import ProPopconfirm from './ProPopconfirm/index.vue'
 import ProBreadcrumb from './ProBreadcrumb/index.vue'
 import ProUpload from './ProUpload/index.vue'
+import ProSearch from './ProSearch/index.vue'
+import ProPage from './ProPage/index.vue'
+import ProDrawer from './ProDrawer/index.vue'
+import ProSteps from './ProSteps/index.vue'
+import ProTree from './ProTree/index.vue'
+import ProCascader from './ProCascader/index.vue'
+import ProDescriptions from './ProDescriptions/index.vue'
 
 // 在此注册的组件会通过 install 全局注册
 const components = {
@@ -34,6 +41,13 @@ const components = {
   ProPopconfirm,
   ProBreadcrumb,
   ProUpload,
+  ProSearch,
+  ProPage,
+  ProDrawer,
+  ProSteps,
+  ProTree,
+  ProCascader,
+  ProDescriptions,
 }
 
 /** 全局注册：app.use(ProComponents) */
@@ -58,6 +72,13 @@ export {
   ProPopconfirm,
   ProBreadcrumb,
   ProUpload,
+  ProSearch,
+  ProPage,
+  ProDrawer,
+  ProSteps,
+  ProTree,
+  ProCascader,
+  ProDescriptions,
 }
 
 export default { install }

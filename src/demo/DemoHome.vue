@@ -56,6 +56,13 @@ import {
   QuestionFilled,
   Guide,
   UploadFilled,
+  Search,
+  Document,
+  Tickets,
+  Odometer,
+  FolderOpened,
+  List,
+  Memo,
 } from '@element-plus/icons-vue'
 
 const router = useRouter()
@@ -138,6 +145,48 @@ const features = [
     icon: UploadFilled,
     title: 'ProUpload',
     desc: '上传封装：v-model:file-list 双向绑定，支持文件/图片墙、数量限制',
+  },
+  {
+    path: '/demo/page',
+    icon: Document,
+    title: 'ProPage',
+    desc: '列表页最强组合：查询表单 + 表格 + 分页，一个 request 搞定整页数据流',
+  },
+  {
+    path: '/demo/search',
+    icon: Search,
+    title: 'ProSearch',
+    desc: '查询表单封装：inline 布局、回车即查、重置清空，内置提交/重置插槽',
+  },
+  {
+    path: '/demo/drawer',
+    icon: Tickets,
+    title: 'ProDrawer',
+    desc: '抽屉封装：统一标题与底部按钮、确认 loading，支持 footer 自定义',
+  },
+  {
+    path: '/demo/steps',
+    icon: Odometer,
+    title: 'ProSteps',
+    desc: '步骤条封装：声明式 steps 配置，流程审批/进度展示开箱即用',
+  },
+  {
+    path: '/demo/tree',
+    icon: FolderOpened,
+    title: 'ProTree',
+    desc: '树组件封装：v-model 绑定勾选节点，组织架构/权限树开箱即用',
+  },
+  {
+    path: '/demo/cascader',
+    icon: List,
+    title: 'ProCascader',
+    desc: '级联选择封装：声明式 options + 字段名映射，省市区/分类选择开箱即用',
+  },
+  {
+    path: '/demo/descriptions',
+    icon: Memo,
+    title: 'ProDescriptions',
+    desc: '详情页封装：items 声明式描述列表，支持自定义插槽与空值占位',
   },
 ]
 </script>

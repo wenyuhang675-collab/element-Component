@@ -15,6 +15,13 @@ const routes = [
   { path: '/demo/popconfirm', name: 'demo-popconfirm', component: () => import('../demo/DemoPopconfirm.vue'), meta: { title: 'ProPopconfirm' } },
   { path: '/demo/breadcrumb', name: 'demo-breadcrumb', component: () => import('../demo/DemoBreadcrumb.vue'), meta: { title: 'ProBreadcrumb' } },
   { path: '/demo/upload', name: 'demo-upload', component: () => import('../demo/DemoUpload.vue'), meta: { title: 'ProUpload' } },
+  { path: '/demo/search', name: 'demo-search', component: () => import('../demo/DemoSearch.vue'), meta: { title: 'ProSearch' } },
+  { path: '/demo/page', name: 'demo-page', component: () => import('../demo/DemoPage.vue'), meta: { title: 'ProPage' } },
+  { path: '/demo/drawer', name: 'demo-drawer', component: () => import('../demo/DemoDrawer.vue'), meta: { title: 'ProDrawer' } },
+  { path: '/demo/steps', name: 'demo-steps', component: () => import('../demo/DemoSteps.vue'), meta: { title: 'ProSteps' } },
+  { path: '/demo/tree', name: 'demo-tree', component: () => import('../demo/DemoTree.vue'), meta: { title: 'ProTree' } },
+  { path: '/demo/cascader', name: 'demo-cascader', component: () => import('../demo/DemoCascader.vue'), meta: { title: 'ProCascader' } },
+  { path: '/demo/descriptions', name: 'demo-descriptions', component: () => import('../demo/DemoDescriptions.vue'), meta: { title: 'ProDescriptions' } },
   // 保留原有学习示例页面
   { path: '/Container', name: 'Container', component: () => import('../components/Container.vue') },
   { path: '/demo1', name: 'demo1', component: () => import('../components/demo1.vue') },
