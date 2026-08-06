@@ -52,6 +52,10 @@ import {
   CircleCheck,
   Calendar,
   Switch,
+  EditPen,
+  QuestionFilled,
+  Guide,
+  UploadFilled,
 } from '@element-plus/icons-vue'
 
 const router = useRouter()
@@ -110,6 +114,30 @@ const features = [
     icon: Switch,
     title: 'ProSwitch',
     desc: '开关封装：统一开/关文案与内联提示，自定义值随需透传',
+  },
+  {
+    path: '/demo/form',
+    icon: EditPen,
+    title: 'ProForm',
+    desc: 'schema 驱动表单：fields 声明式配置，自动校验 + 提交 loading，开箱即用',
+  },
+  {
+    path: '/demo/popconfirm',
+    icon: QuestionFilled,
+    title: 'ProPopconfirm',
+    desc: '二次确认封装：删除等危险操作，统一文案与危险色确认按钮',
+  },
+  {
+    path: '/demo/breadcrumb',
+    icon: Guide,
+    title: 'ProBreadcrumb',
+    desc: '面包屑封装：根据路由 meta.title 自动生成，也支持手动传入',
+  },
+  {
+    path: '/demo/upload',
+    icon: UploadFilled,
+    title: 'ProUpload',
+    desc: '上传封装：v-model:file-list 双向绑定，支持文件/图片墙、数量限制',
   },
 ]
 </script>

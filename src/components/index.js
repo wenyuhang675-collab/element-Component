@@ -13,6 +13,10 @@ import ProRadioGroup from './ProRadioGroup/index.vue'
 import ProCheckboxGroup from './ProCheckboxGroup/index.vue'
 import ProDatePicker from './ProDatePicker/index.vue'
 import ProSwitch from './ProSwitch/index.vue'
+import ProForm from './ProForm/index.vue'
+import ProPopconfirm from './ProPopconfirm/index.vue'
+import ProBreadcrumb from './ProBreadcrumb/index.vue'
+import ProUpload from './ProUpload/index.vue'
 
 // 在此注册的组件会通过 install 全局注册
 const components = {
@@ -26,6 +30,10 @@ const components = {
   ProCheckboxGroup,
   ProDatePicker,
   ProSwitch,
+  ProForm,
+  ProPopconfirm,
+  ProBreadcrumb,
+  ProUpload,
 }
 
 /** 全局注册：app.use(ProComponents) */
@@ -35,6 +43,21 @@ export function install(app) {
   })
 }
 
-export { ProButton, ProInput, ProTable, ProSelect, ProDialog, ProTag, ProRadioGroup, ProCheckboxGroup, ProDatePicker, ProSwitch }
+export {
+  ProButton,
+  ProInput,
+  ProTable,
+  ProSelect,
+  ProDialog,
+  ProTag,
+  ProRadioGroup,
+  ProCheckboxGroup,
+  ProDatePicker,
+  ProSwitch,
+  ProForm,
+  ProPopconfirm,
+  ProBreadcrumb,
+  ProUpload,
+}
 
 export default { install }

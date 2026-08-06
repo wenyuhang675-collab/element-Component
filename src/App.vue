@@ -1,20 +1,10 @@
 <script setup>
 import { useRoute } from 'vue-router'
-import {
-  HomeFilled,
-  Pointer,
-  Edit,
-  Grid,
-  ArrowDown,
-  ChatDotRound,
-  PriceTag,
-  CircleCheck,
-  Calendar,
-  Switch,
-  Menu,
-} from '@element-plus/icons-vue'
+import { HomeFilled, Edit, Grid, ChatDotRound, Guide, EditPen, Menu } from '@element-plus/icons-vue'
 
 const route = useRoute()
+// 已封装组件总数（用于顶栏展示）
+const componentCount = 14
 </script>
 
 <template>
@@ -28,42 +18,53 @@ const route = useRoute()
             <el-icon><HomeFilled /></el-icon>
             <span>首页</span>
           </el-menu-item>
-          <el-menu-item index="/demo/button">
-            <el-icon><Pointer /></el-icon>
-            <span>ProButton 按钮</span>
-          </el-menu-item>
-          <el-menu-item index="/demo/input">
-            <el-icon><Edit /></el-icon>
-            <span>ProInput 输入框</span>
-          </el-menu-item>
-          <el-menu-item index="/demo/table">
-            <el-icon><Grid /></el-icon>
-            <span>ProTable 表格</span>
-          </el-menu-item>
-          <el-menu-item index="/demo/select">
-            <el-icon><ArrowDown /></el-icon>
-            <span>ProSelect 选择器</span>
-          </el-menu-item>
-          <el-menu-item index="/demo/dialog">
-            <el-icon><ChatDotRound /></el-icon>
-            <span>ProDialog 对话框</span>
-          </el-menu-item>
-          <el-menu-item index="/demo/tag">
-            <el-icon><PriceTag /></el-icon>
-            <span>ProTag 状态标签</span>
-          </el-menu-item>
-          <el-menu-item index="/demo/radio">
-            <el-icon><CircleCheck /></el-icon>
-            <span>ProRadioGroup 单选</span>
-          </el-menu-item>
-          <el-menu-item index="/demo/datepicker">
-            <el-icon><Calendar /></el-icon>
-            <span>ProDatePicker 日期</span>
-          </el-menu-item>
-          <el-menu-item index="/demo/switch">
-            <el-icon><Switch /></el-icon>
-            <span>ProSwitch 开关</span>
-          </el-menu-item>
+
+          <el-sub-menu index="input-group">
+            <template #title>
+              <el-icon><Edit /></el-icon>
+              <span>数据录入</span>
+            </template>
+            <el-menu-item index="/demo/input">ProInput 输入框</el-menu-item>
+            <el-menu-item index="/demo/select">ProSelect 选择器</el-menu-item>
+            <el-menu-item index="/demo/datepicker">ProDatePicker 日期</el-menu-item>
+            <el-menu-item index="/demo/radio">ProRadioGroup 单选</el-menu-item>
+            <el-menu-item index="/demo/switch">ProSwitch 开关</el-menu-item>
+          </el-sub-menu>
+
+          <el-sub-menu index="display-group">
+            <template #title>
+              <el-icon><Grid /></el-icon>
+              <span>数据展示</span>
+            </template>
+            <el-menu-item index="/demo/table">ProTable 表格</el-menu-item>
+            <el-menu-item index="/demo/tag">ProTag 状态标签</el-menu-item>
+          </el-sub-menu>
+
+          <el-sub-menu index="feedback-group">
+            <template #title>
+              <el-icon><ChatDotRound /></el-icon>
+              <span>反馈</span>
+            </template>
+            <el-menu-item index="/demo/dialog">ProDialog 对话框</el-menu-item>
+            <el-menu-item index="/demo/popconfirm">ProPopconfirm 确认</el-menu-item>
+          </el-sub-menu>
+
+          <el-sub-menu index="nav-group">
+            <template #title>
+              <el-icon><Guide /></el-icon>
+              <span>导航</span>
+            </template>
+            <el-menu-item index="/demo/breadcrumb">ProBreadcrumb 面包屑</el-menu-item>
+          </el-sub-menu>
+
+          <el-sub-menu index="business-group">
+            <template #title>
+              <el-icon><EditPen /></el-icon>
+              <span>业务组件</span>
+            </template>
+            <el-menu-item index="/demo/form">ProForm 表单</el-menu-item>
+            <el-menu-item index="/demo/upload">ProUpload 上传</el-menu-item>
+          </el-sub-menu>
 
           <el-sub-menu index="legacy">
             <template #title>
@@ -81,6 +82,7 @@ const route = useRoute()
       <!-- 顶栏 -->
       <el-header class="app-layout__header">
         <span class="app-layout__header-title">Element Plus 二次封装脚手架</span>
+        <span class="app-layout__header-count">共 {{ componentCount }} 个封装组件</span>
       </el-header>
 
       <!-- 内容区 -->
@@ -118,12 +120,18 @@ const route = useRoute()
 .app-layout__header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   border-bottom: 1px solid var(--el-border-color-light);
   background: var(--el-bg-color);
 }
 
 .app-layout__header-title {
   font-weight: 500;
+}
+
+.app-layout__header-count {
+  font-size: 13px;
+  color: var(--el-text-color-secondary);
 }
 
 .app-layout__main {
