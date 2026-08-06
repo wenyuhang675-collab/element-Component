@@ -30,7 +30,7 @@ npm run preview
 ```
 
 ## 安装与使用（npm 包）
-
+---------------暂时无法使用----------------
 ```bash
 npm install ep-pro-components
 ```
