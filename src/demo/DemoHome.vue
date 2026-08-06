@@ -1,0 +1,135 @@
+<template>
+  <div class="demo-home">
+    <!-- 标题区 -->
+    <section class="demo-home__hero">
+      <h1>Element Plus 二次封装脚手架</h1>
+      <p>
+        基于 Vue 3 + Vite + Element Plus，提供 Pro 系列封装组件、SCSS 深度主题定制、组件展示页，开箱即用。
+      </p>
+    </section>
+
+    <!-- 组件入口 -->
+    <el-row :gutter="20">
+      <el-col v-for="item in features" :key="item.path" :xs="24" :sm="12" :md="8">
+        <el-card class="demo-home__card" shadow="hover" @click="router.push(item.path)">
+          <div class="demo-home__card-icon">
+            <el-icon :size="28"><component :is="item.icon" /></el-icon>
+          </div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.desc }}</p>
+          <el-button type="primary" text>查看示例 →</el-button>
+        </el-card>
+      </el-col>
+    </el-row>
+
+    <!-- 特性说明 -->
+    <section class="demo-home__tips">
+      <el-alert
+        title="新增封装组件：在 src/components 下创建目录（如 ProForm/），提供 index.vue，即可在任意页面直接使用，无需注册"
+        type="info"
+        :closable="false"
+        show-icon
+      />
+      <el-alert
+        title="主题定制：修改 src/styles/element/index.scss 中的 SCSS 变量，全局主题实时生效"
+        type="warning"
+        :closable="false"
+        show-icon
+      />
+    </section>
+  </div>
+</template>
+
+<script setup>
+import { useRouter } from 'vue-router'
+import { Pointer, Edit, Grid, ArrowDown, ChatDotRound, PriceTag } from '@element-plus/icons-vue'
+
+const router = useRouter()
+
+const features = [
+  {
+    path: '/demo/button',
+    icon: Pointer,
+    title: 'ProButton',
+    desc: '按钮统一封装：默认主色、统一尺寸、点击自动 loading 防重复提交',
+  },
+  {
+    path: '/demo/input',
+    icon: Edit,
+    title: 'ProInput',
+    desc: '输入框统一封装：默认可清除、统一占位符，v-model 无缝使用',
+  },
+  {
+    path: '/demo/table',
+    icon: Grid,
+    title: 'ProTable',
+    desc: '表格 + 分页封装：columns 声明式配置、自定义列插槽、内置分页器',
+  },
+  {
+    path: '/demo/select',
+    icon: ArrowDown,
+    title: 'ProSelect',
+    desc: '选择器封装：声明式选项、自定义字段名、多选/可搜索',
+  },
+  {
+    path: '/demo/dialog',
+    icon: ChatDotRound,
+    title: 'ProDialog',
+    desc: '对话框封装：统一标题与底部按钮、确认 loading、footer 可自定义',
+  },
+  {
+    path: '/demo/tag',
+    icon: PriceTag,
+    title: 'ProTag',
+    desc: '状态标签封装：map 声明式映射文案与颜色，告别页面内 v-if',
+  },
+]
+</script>
+
+<style scoped>
+.demo-home__hero {
+  margin-bottom: 24px;
+}
+
+.demo-home__hero h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.demo-home__hero p {
+  margin: 0;
+  color: var(--el-text-color-secondary);
+}
+
+.demo-home__card {
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: transform 0.2s;
+}
+
+.demo-home__card:hover {
+  transform: translateY(-4px);
+}
+
+.demo-home__card-icon {
+  color: var(--el-color-primary);
+  margin-bottom: 12px;
+}
+
+.demo-home__card h3 {
+  margin: 0 0 8px;
+}
+
+.demo-home__card p {
+  margin: 0 0 12px;
+  color: var(--el-text-color-secondary);
+  min-height: 40px;
+}
+
+.demo-home__tips {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+</style>

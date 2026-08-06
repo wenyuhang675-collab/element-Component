@@ -1,0 +1,49 @@
+// Element Plus 深度主题定制（SCSS）
+// 修改此文件中的变量即可全局改变组件主题，改动保存后自动热更新
+// 官方变量文档：https://element-plus.org/zh-CN/guide/theming.html
+
+// 使用 @forward ... with 覆盖 Element Plus 内置 SCSS 变量
+@forward 'element-plus/theme-chalk/src/common/var.scss' with (
+  // ===== 品牌色 =====
+  $colors: (
+    'primary': (
+      'base': #6366f1, // 主色（靛蓝）
+    ),
+    'success': (
+      'base': #10b981,
+    ),
+    'warning': (
+      'base': #f59e0b,
+    ),
+    'danger': (
+      'base': #ef4444,
+    ),
+    'error': (
+      'base': #ef4444,
+    ),
+    'info': (
+      'base': #6b7280,
+    ),
+  ),
+
+  // ===== 圆角 =====
+  $border-radius: (
+    'base': 8px,
+    'small': 6px,
+    'round': 20px,
+    'circle': 100%,
+  ),
+
+  // ===== 字体大小 =====
+  $font-size: (
+    'extra-large': 20px,
+    'large': 18px,
+    'medium': 16px,
+    'base': 14px,
+    'small': 13px,
+    'extra-small': 12px,
+  ),
+
+  // ===== 间距 =====
+  $border-width: 1px,
+);
