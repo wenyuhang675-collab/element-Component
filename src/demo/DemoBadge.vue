@@ -41,7 +41,7 @@
           <el-icon :size="28"><ShoppingCart /></el-icon>
         </ProBadge>
         <ProBadge :value="1" type="info">
-          <el-icon :size="28"><CircleQuestion /></el-icon>
+          <el-icon :size="28"><HelpFilled /></el-icon>
         </ProBadge>
       </div>
     </el-card>
@@ -50,7 +50,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { Bell, ChatDotRound, CircleQuestion, Message, ShoppingCart } from '@element-plus/icons-vue'
+import { Bell, ChatDotRound, HelpFilled, Message, ShoppingCart } from '@element-plus/icons-vue'
 
 const count = ref(3)
 
