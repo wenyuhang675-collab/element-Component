@@ -1,6 +1,18 @@
 <script setup>
 import { useRoute } from 'vue-router'
-import { HomeFilled, Pointer, Edit, Grid, ArrowDown, ChatDotRound, PriceTag, Menu } from '@element-plus/icons-vue'
+import {
+  HomeFilled,
+  Pointer,
+  Edit,
+  Grid,
+  ArrowDown,
+  ChatDotRound,
+  PriceTag,
+  CircleCheck,
+  Calendar,
+  Switch,
+  Menu,
+} from '@element-plus/icons-vue'
 
 const route = useRoute()
 </script>
@@ -39,6 +51,18 @@ const route = useRoute()
           <el-menu-item index="/demo/tag">
             <el-icon><PriceTag /></el-icon>
             <span>ProTag 状态标签</span>
+          </el-menu-item>
+          <el-menu-item index="/demo/radio">
+            <el-icon><CircleCheck /></el-icon>
+            <span>ProRadioGroup 单选</span>
+          </el-menu-item>
+          <el-menu-item index="/demo/datepicker">
+            <el-icon><Calendar /></el-icon>
+            <span>ProDatePicker 日期</span>
+          </el-menu-item>
+          <el-menu-item index="/demo/switch">
+            <el-icon><Switch /></el-icon>
+            <span>ProSwitch 开关</span>
           </el-menu-item>
 
           <el-sub-menu index="legacy">

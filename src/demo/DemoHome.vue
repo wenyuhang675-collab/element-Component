@@ -42,7 +42,17 @@
 
 <script setup>
 import { useRouter } from 'vue-router'
-import { Pointer, Edit, Grid, ArrowDown, ChatDotRound, PriceTag } from '@element-plus/icons-vue'
+import {
+  Pointer,
+  Edit,
+  Grid,
+  ArrowDown,
+  ChatDotRound,
+  PriceTag,
+  CircleCheck,
+  Calendar,
+  Switch,
+} from '@element-plus/icons-vue'
 
 const router = useRouter()
 
@@ -82,6 +92,24 @@ const features = [
     icon: PriceTag,
     title: 'ProTag',
     desc: '状态标签封装：map 声明式映射文案与颜色，告别页面内 v-if',
+  },
+  {
+    path: '/demo/radio',
+    icon: CircleCheck,
+    title: 'ProRadioGroup / ProCheckboxGroup',
+    desc: '单选/复选组封装：声明式选项、按钮形态、自定义字段名',
+  },
+  {
+    path: '/demo/datepicker',
+    icon: Calendar,
+    title: 'ProDatePicker',
+    desc: '日期选择器封装：统一格式与占位符，支持日期时间、范围选择',
+  },
+  {
+    path: '/demo/switch',
+    icon: Switch,
+    title: 'ProSwitch',
+    desc: '开关封装：统一开/关文案与内联提示，自定义值随需透传',
   },
 ]
 </script>
