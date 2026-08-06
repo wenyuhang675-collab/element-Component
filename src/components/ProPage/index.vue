@@ -36,6 +36,8 @@
 
 <script setup>
 import { computed, onMounted, ref } from 'vue'
+import ProSearch from '../ProSearch/index.vue'
+import ProTable from '../ProTable/index.vue'
 
 /**
  * ProPage —— 列表页组合组件（查询表单 + 表格 + 分页）

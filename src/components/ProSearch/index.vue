@@ -1,6 +1,7 @@
 <template>
   <ProForm
-    v-model:model="model"
+    :model="props.model"
+    @update:model="handleModelChange"
     :fields="fields"
     inline
     :label-width="labelWidth"
@@ -45,7 +46,13 @@ const props = defineProps({
   search: { type: Function, default: null },
 })
 
-const emit = defineEmits(['search', 'reset'])
+// 新增 update:model 事件，用于同步修改父组件的 model
+const emit = defineEmits(['search', 'reset', 'update:model'])
+
+// ProForm 内部表单值变化时，通知父组件更新 model
+const handleModelChange = (newModel) => {
+  emit('update:model', newModel)
+}
 
 async function handleSearch() {
   if (typeof props.search === 'function') {
